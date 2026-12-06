@@ -6,6 +6,12 @@
 
 ## v1.3.0 — 2026-03-29 (в разработке, ветка feat/notifications-v2)
 
+### Сайт переезжает на festivalcolor.ru (2026-12-06)
+- nginx: отдельный `server{}` для `festivalcolor.ru` (сайт в корне, наружу только `/api/v1/site/*` и `/api/v1/auth/login`), `www` → 301 на домен без www
+- `npm run build` собирает две версии: `dist/` (основной сайт) и `dist/beta/` (превью на `crm.festivalcolor.ru/beta/`, закрыто `noindex`); выкладка — `bash landing/deploy.sh`
+- `deploy/site-domain/activate.sh` (cron раз в 15 мин): после смены DNS выпускает сертификат Let's Encrypt, кладёт его в `nginx/ssl/site/`, переводит ссылки на фото сайта в базе на `https://festivalcolor.ru/media/`; журнал `/var/log/site-domain-activate.log`
+- Хук certbot `copy-to-nginx.sh` копирует в nginx оба сертификата (CRM и сайта)
+
 ### Заявки: обработанные → закрытые с итогом, столбцы «Индивидуальные / Готовые» (2026-11-16)
 - Жизненный цикл заявки: `new` → `done` (обработана, в работе) → `closed` с итогом `positive`/`negative` и комментарием (`SiteLead.outcome`, `close_comment`, `closed_by`, `closed_at`)
 - Возвраты: закрытая → «Вернуть в работу» (итог снимается), обработанная → «Вернуть в новые» (таймер SLA заново)
