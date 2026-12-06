@@ -32,7 +32,7 @@
     <main class="content">
       <div class="content-header">
         <h1>{{ currentTabLabel }}</h1>
-        <a href="/beta/" target="_blank" class="btn-ghost">↗ Сайт</a>
+        <a :href="siteHome" target="_blank" class="btn-ghost">↗ Сайт</a>
       </div>
 
       <div v-if="globalMsg" :class="['toast', globalMsg.type]">{{ globalMsg.text }}</div>
@@ -793,6 +793,8 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import IndividualTab from './IndividualTab.vue'
 import { missingFor } from '../contact.js'
+// Ссылка «Сайт» в шапке панели: корень сайта для той сборки, в которой открыта панель (/ или /beta/)
+const siteHome = import.meta.env.BASE_URL
 import ReadyTab from './ReadyTab.vue'
 import ExampleTab from './ExampleTab.vue'
 import LeadsTab from './LeadsTab.vue'

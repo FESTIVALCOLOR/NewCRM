@@ -1,35 +1,25 @@
 #!/usr/bin/env bash
-# Сборка и деплой лендинга на сервер
-# Использование: bash landing/deploy.sh [production]
+# Сборка и выкладка сайта на сервер
+# Использование: bash landing/deploy.sh
 #
-# Без аргументов: собирает с base=/beta/ (превью на crm.festivalcolor.ru/beta/)
-# С аргументом production: собирает с base=/ (для festivalcolor.ru корневого домена)
+# npm run build собирает сразу две версии:
+#   dist/       — основной сайт https://festivalcolor.ru/ (base=/)
+#   dist/beta/  — превью https://crm.festivalcolor.ru/beta/ (base=/beta/)
+# nginx читает файлы с диска — перезагружать его не нужно.
 
 set -e
 
 cd "$(dirname "$0")"
 
-MODE=${1:-preview}
+echo "Сборка сайта (корень + /beta/)"
+npm run build
 
-if [ "$MODE" = "production" ]; then
-  echo "🏭 Сборка PRODUCTION (base=/)"
-  VITE_BASE_PATH="/" npm run build
-else
-  echo "🔍 Сборка PREVIEW (base=/beta/)"
-  npm run build
-fi
+echo "Копирую dist на сервер..."
+# Без --delete: открытые у посетителей вкладки запрашивают старые файлы с хешем в имени,
+# их удаление ломает переходы по страницам. media/ (фото сайта) есть только на сервере.
+tar -C dist --exclude='./media' --exclude='./beta/media' -czf - . \
+  | ssh timeweb "tar -C /opt/interior_studio/landing/dist -xzf - --no-same-owner"
 
-echo "📦 Копирую dist на сервер..."
-# media/ (фото главного экрана, портфолио, отзывов, команды) есть только на сервере —
-# без исключения --delete стирает их при каждой выкатке
-rsync -avz --delete --exclude 'media/' dist/ timeweb:/opt/interior_studio/landing/dist/
-
-echo "🔄 Перезапускаю nginx..."
-ssh timeweb "docker exec crm_nginx nginx -s reload"
-
-echo "✅ Лендинг задеплоен!"
-if [ "$MODE" = "production" ]; then
-  echo "   → https://festivalcolor.ru/"
-else
-  echo "   → https://crm.festivalcolor.ru/beta/"
-fi
+echo "Сайт выложен:"
+echo "   → https://festivalcolor.ru/"
+echo "   → https://crm.festivalcolor.ru/beta/ (превью)"

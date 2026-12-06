@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --base /beta/ --outDir dist/beta",
     "preview": "vite preview",
-    "test": "node --test tests/readyPricing.test.mjs tests/contact.test.mjs tests/designDescription.test.mjs"
+    "test": "node --test tests/readyPricing.test.mjs tests/contact.test.mjs tests/designDescription.test.mjs",
+    "build:main": "vite build"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
