@@ -188,7 +188,7 @@
 - [ ] **1.4.3** Серверная проверка идемпотентности (кэш ключей на 5 мин)
 
 **Затрагиваемые файлы:**
-- [utils/api_client.py](../utils/api_client.py) — idempotency header
+- [utils/api_client/](../utils/api_client/) — idempotency header
 - [server/main.py](../server/main.py) — проверка ключа
 - UI файлы — debounce кнопок сохранения
 
@@ -346,7 +346,7 @@
 
 **Затрагиваемые файлы:**
 - [server/main.py](../server/main.py) — пагинация endpoint
-- [utils/api_client.py](../utils/api_client.py) — параметры пагинации
+- [utils/api_client/](../utils/api_client/) — параметры пагинации
 - [ui/crm_tab.py](../ui/crm_tab.py) — виртуализация отображения
 
 ---
@@ -590,4 +590,4 @@ ui/crm/
 - [02-project-rules.md](02-project-rules.md) — правила проекта (14 правил, включая signal safety)
 - [07-server.md](07-server.md) — серверная документация
 - [21-security.md](21-security.md) — безопасность
-- [audit-report-20-02-2026.md](audit-report-20-02-2026.md) — полный аудит (Phase 0-7.5)
+- Полный аудит (Phase 0–7.5) доступен в истории Git через `git show 0e02bedcd:docs/audit-report-20-02-2026.md`.

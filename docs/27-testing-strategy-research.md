@@ -2,7 +2,7 @@
 
 **Дата:** 2026-03-06
 **Статус:** Исследование завершено. Готов к запуску /orkester для планирования.
-**Детали:** [docs/plan/testing-strategy-overhaul/research.md](plan/testing-strategy-overhaul/research.md)
+Полный текст исследования доступен в истории Git через `git show 0e02bedcd:docs/plan/testing-strategy-overhaul/research.md`.
 
 ## Краткие выводы
 
