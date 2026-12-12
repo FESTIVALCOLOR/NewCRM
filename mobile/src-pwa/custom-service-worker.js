@@ -20,10 +20,10 @@ clientsClaim()
 cleanupOutdatedCaches()
 precacheAndRoute(self.__WB_MANIFEST)
 
-// SPA fallback: все навигационные запросы кроме /api → index.html
+// Для API, превью сайта и удалённых адресов оставляем ответ сервера, включая 410.
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL('/index.html'), {
-    denylist: [/^\/api/, /^\/vpn\//, /^\/beta\//],
+    denylist: [/^\/api/, /^\/beta\//, /^\/(?:vpn|ray|ray-de|GunService)(?:[/?]|$)/],
   }),
 )
 

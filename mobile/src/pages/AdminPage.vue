@@ -2835,8 +2835,6 @@ const backupsLoading = ref(false)
 
 let _backupPollTimer = null
 
-// ─── VPN ─────────────────────────────────────────────────────────────────────
-
 async function startBackup() {
   try {
     await adminApi.triggerBackup()

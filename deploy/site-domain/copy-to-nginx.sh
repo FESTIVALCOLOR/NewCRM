@@ -8,7 +8,7 @@ case "$RENEWED_LINEAGE" in
   */festivalcolor.ru)
     mkdir -p $APP_DIR/nginx/ssl/site
     cp "$RENEWED_LINEAGE/fullchain.pem" "$RENEWED_LINEAGE/privkey.pem" $APP_DIR/nginx/ssl/site/
-    # Мягкая перезагрузка: сертификаты перечитываются, открытые соединения (VPN) не рвутся
+    # Мягкая перезагрузка: сертификаты перечитываются, открытые соединения не рвутся
     docker exec crm_nginx nginx -s reload
     ;;
   *)
