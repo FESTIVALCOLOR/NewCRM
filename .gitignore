@@ -27,6 +27,8 @@ cache/
 # Build
 build/
 dist/
+# PWA dist включён для деплоя (на сервере нет Node.js)
+!mobile/dist/
 *.egg-info/
 
 # IDE
@@ -56,6 +58,10 @@ server/.env
 .env
 .offline_hmac_key
 .claude/hooks/telegram_config.json
+.claude/hooks/notification_sent.json
+.codex/hooks.json
+scripts/telegram_listener_offset.json
+resources/festival_vpn*_qr.png
 _auth_state.json
 .claude/settings.json
 telegram_session.session
@@ -63,6 +69,10 @@ telegram_session.session
 # Тестовые скриншоты (генерируются автоматически)
 tests/visual/auto_captures/
 tests/visual/test_results/
+tests/visual/snapshots/
 
 # Тестовые логи
 tests/logs/
+
+# База DB-IP для определения города посетителя сайта (лежит только на сервере)
+/geoip/

@@ -1,6 +1,6 @@
 # API и Endpoints
 
-> Полный каталог всех 144+ API endpoints сервера. Файл: [server/main.py](../server/main.py)
+> Историческая выборка маршрутов. Действующие префиксы и обработчики смотрите в [приложении CRM](../server/main.py), [приложении сайта](../server/site_app.py) и [роутерах](../server/routers/).
 
 ## Базовая информация
 
@@ -220,7 +220,7 @@
 
 ## Клиентский метод → Endpoint маппинг
 
-Файл: [utils/api_client.py](../utils/api_client.py)
+Десктопный клиент собран в [utils/api_client/__init__.py](../utils/api_client/__init__.py). Методы PWA находятся в [mobile/src/services/api.js](../mobile/src/services/api.js).
 
 ```python
 # Примеры маппинга:

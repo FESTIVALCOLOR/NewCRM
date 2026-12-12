@@ -1,7 +1,6 @@
 # Interior Studio CRM — Документация
 
-> Полная документация по проекту Interior Studio CRM.
-> Версия: 1.1 | Дата: 2026-02-22
+> Актуальная [карта CRM, сайта и серверов](codex/project.md) и [проверка Markdown и настроек Codex](codex/audit.md) подготовлены 12 декабря 2026 года. В справочниках ниже сохранены сведения о десктопе и предыдущих версиях. Сверяйте их с текущей веткой.
 
 ## Содержание
 
@@ -12,7 +11,7 @@
 | 3 | [Авторизация](03-auth.md) | Система авторизации, JWT, роли и права доступа | `docs/03-auth.md` |
 | 4 | [Бекенд проекта](04-backend.md) | FastAPI сервер, SQLAlchemy модели, Pydantic схемы | `docs/04-backend.md` |
 | 5 | [Фронтенд проекта](05-frontend.md) | PyQt5 UI, табы, виджеты, диалоги | `docs/05-frontend.md` |
-| 6 | [API и Endpoints](06-api-endpoints.md) | Полный каталог всех 144+ API endpoints | `docs/06-api-endpoints.md` |
+| 6 | [API и Endpoints](06-api-endpoints.md) | Исторический каталог API | `docs/06-api-endpoints.md` |
 | 7 | [Сервер проекта](07-server.md) | Docker, деплой, инфраструктура, мониторинг | `docs/07-server.md` |
 | 8 | [Фичи и спеки](08-features-specs.md) | Бизнес-логика, Kanban, платежи, таймлайны | `docs/08-features-specs.md` |
 | 9 | [Дизайн и стили](09-design-styles.md) | Unified Styles, QSS, иконки, палитра цветов | `docs/09-design-styles.md` |
@@ -32,17 +31,28 @@
 | 23 | [Дорожная карта дедлайнов](23-deadline-roadmap.md) | Аудит, история реализации Фазы 8, архитектура | `docs/23-deadline-roadmap.md` |
 | 24 | [Фаза Research](24-research.md) | Исследование контекста задачи, 3 направления, шаблон | `docs/24-research.md` |
 | 25 | [Фаза Design](25-design.md) | C4, DFD, ADR, стратегия тестирования, API контракты | `docs/25-design.md` |
+| 26 | [Экспорт PDF](26-pdf-export.md) | Документы и вёрстка | `docs/26-pdf-export.md` |
+| 27 | [Поиск ошибок](27-bug-hunting.md) | Регрессии и проверки | `docs/27-bug-hunting.md` |
+| 27 | [Стратегия тестов](27-testing-strategy-research.md) | История исследования | `docs/27-testing-strategy-research.md` |
+| 28 | [Система обновления](28-update-system.md) | Обновление программы через Яндекс.Диск, version.json, VersionDialog | `docs/28-update-system.md` |
+| 29 | [Руководство пользователя](29-user-manual.md) | Инструкция для всех ролей: функционал, вкладки, ежедневные задачи | `docs/29-user-manual.md` |
+| 30 | [Яндекс.Диск](30-yd-sync-rules.md) | Папки и синхронизация | `docs/30-yd-sync-rules.md` |
+| — | [Работа по стадиям](workflow-guide.md) | Роли, сдача и согласование | `docs/workflow-guide.md` |
+| — | [Уведомления](notifications-guide.md) | Каналы и [сценарии](notifications-scripts-guide.md) | `docs/notifications-guide.md` |
+| — | [Чаты](chat-attributes-reference.md) | Справочник атрибутов | `docs/chat-attributes-reference.md` |
+| — | [**Changelog**](changelog.md) | Журнал изменений по версиям (для публикации обновлений) | `docs/changelog.md` |
 
 ## Быстрые ссылки
 
-- **Запуск клиента:** `.venv\Scripts\python.exe main.py`
-- **Запуск тестов:** `pytest tests/ui/ -v --timeout=30` (UI) | `pytest tests/e2e/ tests/db/ -v --timeout=60` (E2E+DB)
-- **Деплой сервера:** `ssh timeweb` → `cd /opt/interior_studio` → `docker-compose down && docker-compose build --no-cache api && docker-compose up -d`
-- **Сборка exe:** `.venv\Scripts\pyinstaller.exe InteriorStudio.spec --clean --noconfirm`
+- [Приложения, локальная разработка, изолированные тесты и поставка](codex/project.md)
+- [Правила Codex](../AGENTS.md) и [роли, навыки, интеграции](codex/audit.md)
+- [Конфигурация сервисов](../docker-compose.yml) и [маршрутизация](../nginx/nginx.conf)
 
 ---
 
-## Полная структура проекта
+## Архивная структура проекта на 22 февраля 2026 года
+
+Приведённые ниже дерево, статистика и диаграмма относятся к версии 1.1. В текущем дереве прежний `utils/api_client.py` разделён на [пакет](../utils/api_client/).
 
 > **104 537 строк** Python-кода | **307 файлов** | **10 AI агентов** | **82 файла тестов**
 

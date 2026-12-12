@@ -32,7 +32,7 @@ utils/
 └── update_manager.py       # Менеджер обновлений
 ```
 
-## APIClient ([utils/api_client.py](../utils/api_client.py))
+## APIClient ([utils/api_client/](../utils/api_client/))
 
 **2300+ строк** — REST HTTP клиент с retry, timeout, fallback.
 

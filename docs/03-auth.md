@@ -24,7 +24,7 @@
 | [ui/login_window.py](../ui/login_window.py) | Окно входа (API + локальный режим) |
 | [server/auth.py](../server/auth.py) | JWT генерация/валидация, bcrypt |
 | [server/main.py](../server/main.py) | Endpoints авторизации |
-| [utils/api_client.py](../utils/api_client.py) | Хранение и отправка токена |
+| [utils/api_client/base.py](../utils/api_client/base.py) | Хранение и отправка токена в десктопном клиенте |
 | [config.py](../config.py) | Роли и права |
 
 ## Потоки авторизации
