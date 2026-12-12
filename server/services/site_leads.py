@@ -191,7 +191,14 @@ def contact_reminder_due(lead, now_msk):
     stage = lead.next_contact_notified or CONTACT_NONE_SENT
     if lead.status != "done" or stage >= CONTACT_ALL_SENT or lead.next_contact_date != now_msk.strftime("%Y-%m-%d"):
         return None
-    moment = _contact_moment(lead)
+    try:
+        moment = _contact_moment(lead)
+    except ValueError:
+        # Раньше время сохранялось без проверки. Не прерываем обход остальных заявок.
+        return None
+    # После перезапуска старые отметки 0 или 1 могут остаться у уже прошедших встреч.
+    if moment is not None and now_msk >= moment:
+        return None
     if moment is not None and now_msk >= moment - timedelta(minutes=CONTACT_BEFORE_MIN):
         return "soon", CONTACT_ALL_SENT
     if stage < CONTACT_MORNING_SENT and now_msk.hour >= CONTACT_REMIND_HOUR:

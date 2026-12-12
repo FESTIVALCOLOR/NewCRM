@@ -156,6 +156,44 @@ def test_contact_reminders_morning_and_before_time(db, monkeypatch):
     assert "12.03.2030 в 15:30" in sent[0][2] and "через 14 мин" in sent[1][1]
 
 
+@pytest.mark.parametrize("stage", [0, 1])
+@pytest.mark.parametrize("contact_time", ["08:30", "14:00", "16:34"])
+def test_skip_elapsed_contact_after_restart(db, monkeypatch, stage, contact_time):
+    """После запуска в 16:34 МСК старые отметки 0 и 1 не вызывают запоздалую отправку."""
+    import asyncio
+    from datetime import datetime
+
+    sent = _fake_dispatch(monkeypatch, db)
+    lead = make_lead(db)
+    site_leads.update_lead_status(db, lead.id, "done", "Перезвонить", db.manager)
+    lead.next_contact_date = "2030-03-12"
+    lead.next_contact_time = contact_time
+    lead.next_contact_notified = stage
+    db.commit()
+    for minute in (34, 35):
+        assert asyncio.run(site_leads.check_contact_reminders_once(datetime(2030, 3, 12, 13, minute))) == []
+    assert sent == []
+
+
+def test_early_contact_with_invalid_legacy_time_on_another_lead(db, monkeypatch):
+    """Старое неверное время не мешает другой заявке получить одно напоминание в 08:15."""
+    import asyncio
+    from datetime import datetime
+
+    sent = _fake_dispatch(monkeypatch, db)
+    for contact_time in ("25:00", "08:30"):
+        lead = make_lead(db)
+        site_leads.update_lead_status(db, lead.id, "done", "Перезвонить", db.manager)
+        lead.next_contact_date = "2030-03-12"
+        lead.next_contact_time = contact_time
+        lead.next_contact_by = db.manager.id
+        lead.next_contact_notified = 0
+        db.commit()
+    assert asyncio.run(site_leads.check_contact_reminders_once(datetime(2030, 3, 12, 5, 15))) == [(lead.id, "soon")]
+    assert asyncio.run(site_leads.check_contact_reminders_once(datetime(2030, 3, 12, 6, 0))) == []
+    assert len(sent) == 1 and "через 15 мин" in sent[0][1]
+
+
 def test_contact_set_today_after_morning_still_reminds_before_time(db, monkeypatch):
     """Сценарий из жалобы: в 16:34 назначили созвон на сегодня 16:40 — напоминание должно прийти."""
     import asyncio
